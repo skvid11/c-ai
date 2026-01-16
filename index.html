@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перейти в С-AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .logo {
+            margin-bottom: 50px;
+            color: #ffffff;
+        }
+        
+        .logo-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #10b981;
+        }
+        
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-subtext {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        .btn-container {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .go-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #0ea271 100%);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 22px 60px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .go-btn:hover, .go-btn:focus {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.6);
+        }
+        
+        .go-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.5);
+        }
+        
+        .go-btn:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .go-btn:hover:after {
+            left: 100%;
+        }
+        
+        .arrow {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .go-btn:hover .arrow {
+            transform: translateX(5px);
+        }
+        
+        .hint {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-top: 25px;
+            font-style: italic;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(16, 185, 129, 0.7);
+            }
+            100% {
+                box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .logo-icon {
+                font-size: 3rem;
+            }
+            
+            .logo-text {
+                font-size: 2.2rem;
+            }
+            
+            .go-btn {
+                font-size: 1.5rem;
+                padding: 20px 50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 40px;
+            }
+            
+            .logo-icon {
+                font-size: 2.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .go-btn {
+                font-size: 1.4rem;
+                padding: 18px 40px;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .hint {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-comment-dots"></i>
+            </div>
+            <div class="logo-text">С-AI</div>
+            <div class="logo-subtext">Интеллектуальный диалог</div>
+        </div>
+        
+        <div class="btn-container">
+            <a href="https://converse-ai-121.preview.emergentagent.com/" class="go-btn pulse" id="goButton">
+                ПЕРЕЙТИ <span class="arrow">→</span>
+            </a>
+        </div>
+        
+        <div class="hint">Нажмите кнопку выше для перехода в систему</div>
+    </div>
+
+    <script>
+        // Простой клик по любой области экрана также переводит на сайт
+        document.body.addEventListener('click', function(e) {
+            // Если клик не по кнопке, всё равно переходим
+            if (e.target.id !== 'goButton' && !e.target.closest('#goButton')) {
+                window.location.href = 'https://converse-ai-121.preview.emergentagent.com/';
+            }
+        });
+        
+        // Добавляем обработчик для кнопки
+        document.getElementById('goButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Добавляем небольшую задержку для анимации
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 200);
+        });
+        
+        // Для мобильных устройств добавляем обработчик касания
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
